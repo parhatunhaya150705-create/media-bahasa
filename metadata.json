@@ -1,0 +1,6 @@
+{
+  "name": "CAT ADVENTURE",
+  "description": "Media pembelajaran interaktif Bahasa Indonesia Kelas I SD: Mengenal Ciri-Ciri Kucing Peliharaanku.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

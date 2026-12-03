@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --color-cream: #FFF3DF;
+  --color-sky-blue: #A9DDF5;
+  --color-light-blue: #E1F3FF;
+  --color-soft-orange: #FFB66D;
+  --color-warm-amber: #F59E42;
+  --color-dark-brown: #594438;
+  --color-deep-brown: #3D2D24;
+  --color-muted-brown: #7D6455;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #FFF3DF;
+    color: #594438;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes gentlePop {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes softBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-gentle-pop {
+  animation: gentlePop 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-soft-bounce {
+  animation: softBounce 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-gentle-pop,
+  .animate-soft-bounce {
+    animation: none !important;
+  }
+}
+
+.storybook-shadow {
+  box-shadow: 0 14px 36px -12px rgba(89, 68, 56, 0.14), 0 4px 12px -4px rgba(89, 68, 56, 0.08);
+}
+
+.tactile-button {
+  box-shadow: 0 4px 0 0 rgba(89, 68, 56, 0.18);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease;
+}
+
+.tactile-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 0 rgba(89, 68, 56, 0.2);
+}
+
+.tactile-button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 0 rgba(89, 68, 56, 0.18);
+}
